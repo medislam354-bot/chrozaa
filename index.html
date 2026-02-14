@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Story ❤️</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+/* =============================
+   🌹 General Settings
+============================= */
+:root{
+    --primary:#d63384;
+    --bg-dark:#0f0f14;
+    --glass:rgba(255,255,255,0.08);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    font-family:'Cairo', sans-serif;
+    background: linear-gradient(135deg,#0f0f14,#1a1a2e);
+    color:white;
+    overflow-x:hidden;
+}
+
+/* =============================
+   ✨ Floating Hearts Background
+============================= */
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:-1;
+}
+
+/* =============================
+   💌 Header Section
+============================= */
+header{
+    text-align:center;
+    padding:80px 20px 40px;
+}
+
+header h1{
+    font-family:'Great Vibes', cursive;
+    font-size:3rem;
+    color:var(--primary);
+}
+
+header p{
+    opacity:.8;
+    margin-top:10px;
+}
+
+/* =============================
+   🖼 Image Gallery
+============================= */
+.gallery{
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    padding:20px;
+    max-width:1100px;
+    margin:auto;
+}
+
+.gallery img{
+    width:100%;
+    border-radius:20px;
+    cursor:pointer;
+    transition:all .4s ease;
+    opacity:0;
+    transform:translateY(30px);
+}
+
+.gallery img.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.gallery img:hover{
+    transform:scale(1.05);
+}
+
+/* =============================
+   🔍 Lightbox Effect
+============================= */
+.lightbox{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.9);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:999;
+}
+
+.lightbox img{
+    max-width:90%;
+    max-height:90%;
+    border-radius:20px;
+}
+
+/* =============================
+   💖 Love Message
+============================= */
+.love-message{
+    text-align:center;
+    padding:80px 20px;
+    font-family:'Great Vibes', cursive;
+    font-size:2rem;
+    color:#ffb6d9;
+}
+
+/* =============================
+   🎵 Music Player Control
+============================= */
+.music-control{
+    position:fixed;
+    bottom:20px;
+    left:20px;
+    background:var(--glass);
+    padding:12px 18px;
+    border-radius:30px;
+    cursor:pointer;
+    backdrop-filter:blur(10px);
+    transition:.3s;
+}
+
+.music-control:hover{
+    background:var(--primary);
+}
+
+/* =============================
+   📱 Mobile Responsiveness
+============================= */
+@media(max-width:600px){
+    header h1{font-size:2.2rem}
+    .love-message{font-size:1.6rem}
+}
+</style>
+</head>
+<body>
+
+<canvas id="hearts"></canvas>
+
+<header>
+    <h1>Our Beautiful Story ❤️</h1>
+    <p>Every moment with you is a lifetime.</p>
+</header>
+
+<!-- =============================
+     🖼 Edit images here
+============================= -->
+<section class="gallery">
+    <img src="https://github.com/medislam354-bot/chocho/blob/main/images/chiraz.jpg?raw=true" alt="Chiraz and Me">
+    <img src="https://github.com/medislam354-bot/chocho/blob/main/images/ccc.jpg?raw=true" alt="Chiraz in the city">
+    <img src="https://github.com/medislam354-bot/chocho/blob/main/images/eeee.jpg?raw=true" alt="Chiraz and Me holding hands">
+</section>
+
+<!-- =============================
+     💌 Love message (Edit the text here)
+============================= -->
+<section class="love-message">
+    To my dearest Chiraz…  
+    You are my heart, my peace, and my endless laughter.  
+    With you, the world is beautiful 🌙✨
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+    <img src="" alt="">
+</div>
+
+<!-- =============================
+     🎵 Diet Mountain Dew – Lana Del Rey (Music File)
+============================= -->
+<audio id="bgMusic" src="lanadelzby.mp3" loop></audio>
+
+<div class="music-control" id="musicBtn">🎵 Play</div>
+
+<script>
+/* =============================
+   🖼 Smooth Image Fade In
+============================= */
+const images = document.querySelectorAll(".gallery img");
+const observer = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            entry.target.classList.add("show");
+        }
+    });
+});
+images.forEach(img=>observer.observe(img));
+
+/* =============================
+   🔍 Lightbox functionality
+============================= */
+const lightbox = document.getElementById("lightbox");
+const lightImg = lightbox.querySelector("img");
+
+images.forEach(img=>{
+    img.addEventListener("click",()=>{
+        lightbox.style.display="flex";
+        lightImg.src=img.src;
+    });
+});
+
+lightbox.addEventListener("click",()=>{
+    lightbox.style.display="none";
+});
+
+/* =============================
+   🎵 Music Control
+============================= */
+const music = document.getElementById("bgMusic");
+const btn = document.getElementById("musicBtn");
+
+btn.addEventListener("click",()=>{
+    if(music.paused){
+        music.play();
+        btn.innerHTML="⏸ Pause";
+    }else{
+        music.pause();
+        btn.innerHTML="🎵 Play";
+    }
+});
+
+/* =============================
+   💖 Floating Hearts Effect
+============================= */
+const canvas = document.getElementById("hearts");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let heartsArray=[];
+
+class Heart{
+    constructor(){
+        this.x=Math.random()*canvas.width;
+        this.y=Math.random()*canvas.height;
+        this.size=Math.random()*20+10;
+        this.speed=Math.random()*1+0.5;
+    }
+    update(){
+        this.y-=this.speed;
+        if(this.y<0){
+            this.y=canvas.height;
+            this.x=Math.random()*canvas.width;
+        }
+    }
+    draw(){
+        ctx.fillStyle="rgba(255,105,180,0.6)";
+        ctx.beginPath();
+        ctx.moveTo(this.x,this.y);
+        ctx.arc(this.x-5,this.y,5,0,Math.PI,true);
+        ctx.arc(this.x+5,this.y,5,0,Math.PI,true);
+        ctx.lineTo(this.x,this.y+10);
+        ctx.fill();
+    }
+}
+
+for(let i=0;i<30;i++){
+    heartsArray.push(new Heart());
+}
+
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    heartsArray.forEach(h=>{
+        h.update();
+        h.draw();
+    });
+    requestAnimationFrame(animate);
+}
+animate();
+
+window.addEventListener("resize",()=>{
+    canvas.width=window.innerWidth;
+    canvas.height=window.innerHeight;
+});
+</script>
+
+</body>
+</html>
